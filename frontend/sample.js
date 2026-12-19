@@ -40,6 +40,7 @@ export const menu=[
  ["Medu vada","Urad dal fritters flavoured with pepper and curry leaves, with coconut chutney.",25,"South Indian",true],
  ["Ven pongal","Soft rice and moong dal tempered with ghee, black pepper, cumin and cashews.",35,"South Indian",true],
  ["Appam with vegetable stew","Lacy fermented rice pancakes with Kerala coconut milk vegetable stew.",55,"South Indian",true]
-].map(([name,description,price,category,vegetarian],i)=>({id:i+1,name,description,price,category,vegetarian,image:"/menu/"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".jpg",available:true}))
+].map(([name,description,price,category,vegetarian],i)=>({id:i+1,name,description,price,category,vegetarian,image:import.meta.env.BASE_URL+"menu/"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".jpg",available:true}))
+
 
 
