@@ -1,0 +1,91 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "sqlite"
+ url = env("DATABASE_URL")
+}
+model AdminUser {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ email String @unique
+ password String
+ sessions Session[]
+}
+model Session {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ token String @unique
+ expires DateTime
+ adminId Int
+ admin AdminUser @relation(fields: [adminId], references: [id])
+}
+model MenuItem {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ name String
+ description String
+ price Int
+ category String
+ vegetarian Boolean
+ available Boolean @default(true)
+ image String @default("")
+}
+model RestaurantTable {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ seats Int
+ reservations Reservation[]
+}
+model Reservation {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ name String
+ email String
+ phone String
+ date String
+ time String
+ guests Int
+ message String
+ reference String @unique
+ status String @default("Pending")
+ tableId Int
+ table RestaurantTable @relation(fields: [tableId], references: [id])
+ @@index([date,status])
+}
+model EventEnquiry {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ name String
+ email String
+ phone String
+ eventType String
+ date String
+ guests Int
+ message String
+ status String @default("New")
+}
+model ContactMessage {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ name String
+ email String
+ message String
+}
+model RestaurantSettings {
+ id Int @id @default(autoincrement())
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ address String
+ phone String
+ email String
+ open String
+ close String
+}
